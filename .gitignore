@@ -1,0 +1,40 @@
+# Large datasets and raw archives (>100MB or not needed in git)
+food_compounds_cleaned.csv
+backend/food_compounds_cleaned.csv
+data/00_training.csv
+data/*.zip
+data/raw/
+backend/03_external_test_set.csv
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+venv/
+.venv/
+backend/venv/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+.npm
+
+# Environment & secret files
+.env
+.env.*
+!.env.example
+
+# System & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

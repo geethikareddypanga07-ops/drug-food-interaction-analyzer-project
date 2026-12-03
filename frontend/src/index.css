@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #f8f7f4;
+    color: #18181b;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    text-align: start;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #ccfbf1;
+    color: #134e4a;
+  }
+}
+
+@layer components {
+  .studio-panel {
+    @apply bg-white border border-stone-200 rounded-xl shadow-panel;
+  }
+
+  .studio-input {
+    @apply w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5
+           text-zinc-900 text-sm outline-none transition-colors duration-150
+           placeholder:text-stone-400 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/15;
+  }
+
+  .studio-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-teal-700 text-white
+           text-sm font-semibold py-2.5 px-5 rounded-lg transition-colors duration-150
+           hover:bg-teal-800 active:bg-teal-900
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700
+           disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed;
+  }
+
+  .studio-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 bg-white text-zinc-700
+           border border-stone-300 text-xs font-medium py-2 px-3 rounded-lg
+           transition-colors duration-150 hover:bg-stone-50 hover:text-zinc-900 hover:border-stone-400
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700;
+  }
+
+  .severity-pill {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border;
+  }
+
+  .scroll-contain {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}

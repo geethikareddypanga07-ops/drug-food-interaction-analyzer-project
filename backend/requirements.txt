@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pandas
+numpy
+xgboost
+joblib
+shap
+scikit-learn
+pydantic
+rdkit
+requests
+sqlalchemy
+psycopg2-binary
+pyjwt
+python-multipart
+reportlab

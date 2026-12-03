@@ -1,0 +1,297 @@
+{
+  "model_type": "XGBClassifier",
+  "training_dataset": "00_training.csv (1,133,652 rows)",
+  "classes": {
+    "0": "Negative (Research Label)",
+    "1": "Positive (Research Label)",
+    "2": "Non-significant (Research Label)"
+  },
+  "label_terminology_note": "Research dataset categories derived from the benchmark DrugBank/FooDB paper; not clinical severity ratings or medical safety classifications.",
+  "dataset_overlap_and_leakage_audit": {
+    "training_code_leakage": false,
+    "notes": "ml/training/train_model.py fits XGBoost strictly on 00_training.csv with zero code leakage. However, the original authors' released CSV splits themselves contain exact rounded 18-feature row overlaps against 00_training.csv; reported benchmark metrics reflect that upstream split construction and do not guarantee accuracy for unseen compounds.",
+    "training_unique_18f_vectors": 1054963,
+    "validation_exact_row_overlap_with_training": "85,775 / 848,803",
+    "internal_testing_exact_row_overlap_with_training": "28,189 / 281,019",
+    "external_testing_exact_row_overlap_with_training": "227 / 1,922"
+  },
+  "hyperparameters": {
+    "n_estimators": 150,
+    "max_depth": 6,
+    "learning_rate": 0.2,
+    "min_child_weight": 5,
+    "gamma": 0.4,
+    "colsample_bytree": 0.3,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss"
+  },
+  "features": [
+    "MTPSA+MTPSA",
+    "MRVSA9",
+    "MRVSA8",
+    "MRVSA0",
+    "MRVSA2",
+    "VSAEstate10+VSAEstate10",
+    "EstateVSA0*LabuteASA",
+    "PEOEVSA12",
+    "PEOEVSA10",
+    "PEOEVSA5",
+    "PEOEVSA9",
+    "slogPVSA2",
+    "slogPVSA0",
+    "slogPVSA9",
+    "VSAEstate7+VSAEstate7",
+    "EstateVSA7",
+    "EstateVSA2",
+    "EstateVSA1*VSAEstate8"
+  ],
+  "evaluations": {
+    "validation": {
+      "n_samples": 848803,
+      "n_features": 18,
+      "label_distribution": {
+        "0": 168175,
+        "1": 280599,
+        "2": 400029
+      },
+      "accuracy": 0.9671,
+      "precision_macro": 0.9701,
+      "precision_weighted": 0.9674,
+      "recall_macro": 0.951,
+      "recall_weighted": 0.9671,
+      "f1_macro": 0.9594,
+      "f1_weighted": 0.9665,
+      "roc_auc_ovr": 0.9926,
+      "confusion_matrix": [
+        [
+          146883,
+          6466,
+          14826
+        ],
+        [
+          1166,
+          277050,
+          2383
+        ],
+        [
+          2160,
+          950,
+          396919
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.9779,
+          "recall": 0.8734,
+          "f1_score": 0.9227,
+          "support": 168175
+        },
+        "1": {
+          "precision": 0.9739,
+          "recall": 0.9874,
+          "f1_score": 0.9806,
+          "support": 280599
+        },
+        "2": {
+          "precision": 0.9584,
+          "recall": 0.9922,
+          "f1_score": 0.975,
+          "support": 400029
+        }
+      }
+    },
+    "internal_testing": {
+      "n_samples": 281019,
+      "n_features": 18,
+      "label_distribution": {
+        "0": 55491,
+        "1": 93081,
+        "2": 132447
+      },
+      "accuracy": 0.9673,
+      "precision_macro": 0.9703,
+      "precision_weighted": 0.9676,
+      "recall_macro": 0.9513,
+      "recall_weighted": 0.9673,
+      "f1_macro": 0.9597,
+      "f1_weighted": 0.9668,
+      "roc_auc_ovr": 0.9927,
+      "confusion_matrix": [
+        [
+          48540,
+          2055,
+          4896
+        ],
+        [
+          419,
+          91864,
+          798
+        ],
+        [
+          701,
+          314,
+          131432
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.9774,
+          "recall": 0.8747,
+          "f1_score": 0.9232,
+          "support": 55491
+        },
+        "1": {
+          "precision": 0.9749,
+          "recall": 0.9869,
+          "f1_score": 0.9809,
+          "support": 93081
+        },
+        "2": {
+          "precision": 0.9585,
+          "recall": 0.9923,
+          "f1_score": 0.9751,
+          "support": 132447
+        }
+      }
+    },
+    "external_testing": {
+      "n_samples": 1922,
+      "n_features": 18,
+      "label_distribution": {
+        "0": 751,
+        "1": 378,
+        "2": 793
+      },
+      "accuracy": 0.8772,
+      "precision_macro": 0.8695,
+      "precision_weighted": 0.8795,
+      "recall_macro": 0.8871,
+      "recall_weighted": 0.8772,
+      "f1_macro": 0.8768,
+      "f1_weighted": 0.8773,
+      "roc_auc_ovr": 0.9703,
+      "confusion_matrix": [
+        [
+          657,
+          38,
+          56
+        ],
+        [
+          13,
+          353,
+          12
+        ],
+        [
+          79,
+          38,
+          676
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.8772,
+          "recall": 0.8748,
+          "f1_score": 0.876,
+          "support": 751
+        },
+        "1": {
+          "precision": 0.8228,
+          "recall": 0.9339,
+          "f1_score": 0.8748,
+          "support": 378
+        },
+        "2": {
+          "precision": 0.9086,
+          "recall": 0.8525,
+          "f1_score": 0.8796,
+          "support": 793
+        }
+      }
+    }
+  },
+  "top_features_by_gain": [
+    {
+      "feature": "slogPVSA0",
+      "importance_gain": 474.11
+    },
+    {
+      "feature": "EstateVSA2",
+      "importance_gain": 449.1469
+    },
+    {
+      "feature": "MRVSA0",
+      "importance_gain": 419.1735
+    },
+    {
+      "feature": "slogPVSA9",
+      "importance_gain": 401.7112
+    },
+    {
+      "feature": "slogPVSA2",
+      "importance_gain": 395.8271
+    },
+    {
+      "feature": "PEOEVSA5",
+      "importance_gain": 379.3212
+    },
+    {
+      "feature": "MRVSA2",
+      "importance_gain": 377.0413
+    },
+    {
+      "feature": "EstateVSA7",
+      "importance_gain": 353.8829
+    },
+    {
+      "feature": "PEOEVSA9",
+      "importance_gain": 349.931
+    },
+    {
+      "feature": "PEOEVSA12",
+      "importance_gain": 339.3293
+    }
+  ],
+  "top_features_by_shap_external_sample": [
+    {
+      "feature": "MRVSA0",
+      "mean_abs_shap": 0.3475
+    },
+    {
+      "feature": "PEOEVSA9",
+      "mean_abs_shap": 0.2914
+    },
+    {
+      "feature": "slogPVSA2",
+      "mean_abs_shap": 0.2855
+    },
+    {
+      "feature": "EstateVSA2",
+      "mean_abs_shap": 0.262
+    },
+    {
+      "feature": "MRVSA9",
+      "mean_abs_shap": 0.2565
+    },
+    {
+      "feature": "MRVSA2",
+      "mean_abs_shap": 0.2433
+    },
+    {
+      "feature": "slogPVSA0",
+      "mean_abs_shap": 0.2358
+    },
+    {
+      "feature": "PEOEVSA5",
+      "mean_abs_shap": 0.235
+    },
+    {
+      "feature": "EstateVSA7",
+      "mean_abs_shap": 0.2014
+    },
+    {
+      "feature": "PEOEVSA10",
+      "mean_abs_shap": 0.1438
+    }
+  ]
+}

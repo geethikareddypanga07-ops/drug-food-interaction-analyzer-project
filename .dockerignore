@@ -1,0 +1,35 @@
+# Exclude git, IDE, and JS/frontend assets from backend Docker build context
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+frontend/
+node_modules/
+docuextract-ai/
+
+# Exclude local secrets, virtualenvs, caches, and local SQLite databases
+.env
+.env.*
+venv/
+.venv/
+backend/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Exclude huge raw/training archives while keeping data/catalog/ and trained *.pkl models
+data/raw/
+data/*.zip
+data/00_training.csv
+backend/03_external_test_set.csv
+food_compounds_cleaned.csv
+backend/food_compounds_cleaned.csv
+backend/tests/
+ml/tests/
